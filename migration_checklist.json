@@ -1,0 +1,105 @@
+{
+  "spark_migration_checklist": {
+    "version": "2.4_to_3.0",
+    "categories": {
+      "dataset_dataframe_apis": [
+        {
+          "change": "unionAll deprecated",
+          "description": "Dataset and DataFrame API unionAll has been deprecated and replaced by union",
+          "impact": "medium",
+          "automated": true,
+          "pattern": "unionAll() -> union()"
+        },
+        {
+          "change": "explode deprecated",
+          "description": "Dataset and DataFrame API explode has been deprecated, use functions.explode() with select or flatMap",
+          "impact": "medium", 
+          "automated": true,
+          "pattern": "df.explode() -> df.select(functions.explode())"
+        },
+        {
+          "change": "registerTempTable deprecated",
+          "description": "Dataset and DataFrame API registerTempTable has been deprecated and replaced by createOrReplaceTempView",
+          "impact": "medium",
+          "automated": true,
+          "pattern": "registerTempTable() -> createOrReplaceTempView()"
+        }
+      ],
+      "ddl_statements": [
+        {
+          "change": "CREATE TABLE LOCATION behavior",
+          "description": "CREATE TABLE ... LOCATION is now equivalent to CREATE EXTERNAL TABLE ... LOCATION to prevent accidental data dropping",
+          "impact": "high",
+          "automated": false,
+          "pattern": "Manual review required for CREATE TABLE statements with LOCATION"
+        }
+      ],
+      "udfs_builtin_functions": [
+        {
+          "change": "Function name case sensitivity",
+          "description": "Built-in function names are now case-sensitive in some contexts",
+          "impact": "medium",
+          "automated": false,
+          "pattern": "Review function calls for proper casing"
+        }
+      ],
+      "query_engine": [
+        {
+          "change": "Scala 2.12 compatibility",
+          "description": "Spark 3.0 is built with Scala 2.12 by default instead of 2.11",
+          "impact": "high",
+          "automated": false,
+          "pattern": "Update Scala version and recompile"
+        },
+        {
+          "change": "Calendar system changes",
+          "description": "Proleptic Gregorian calendar is used for parsing/formatting/displaying dates before 1582-10-15",
+          "impact": "high",
+          "automated": false,
+          "pattern": "Review date handling for dates before 1582"
+        }
+      ],
+      "data_sources": [
+        {
+          "change": "CSV schema inference",
+          "description": "CSV schema inference behavior may change",
+          "impact": "medium",
+          "automated": false,
+          "pattern": "Review CSV reading with schema inference"
+        },
+        {
+          "change": "Parquet timestamp handling",
+          "description": "Parquet timestamp handling changes for dates before 1900",
+          "impact": "medium",
+          "automated": false,
+          "pattern": "Review Parquet files with old timestamps"
+        }
+      ],
+      "configuration": [
+        {
+          "change": "spark.sql.parquet.cacheMetadata removed",
+          "description": "Configuration spark.sql.parquet.cacheMetadata is no longer used",
+          "impact": "low",
+          "automated": true,
+          "pattern": "Remove spark.sql.parquet.cacheMetadata from configs"
+        }
+      ],
+      "dependencies": [
+        {
+          "change": "Spark version upgrade",
+          "description": "Upgrade from Spark 2.x to 3.0.x",
+          "impact": "high",
+          "automated": true,
+          "pattern": "Update pom.xml/build.sbt dependencies"
+        },
+        {
+          "change": "Scala version upgrade",
+          "description": "Upgrade from Scala 2.11 to 2.12",
+          "impact": "high",
+          "automated": true,
+          "pattern": "Update Scala version in build files"
+        }
+      ]
+    }
+  }
+}

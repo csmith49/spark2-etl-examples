@@ -39,7 +39,7 @@ object HiveSetup {
 
     alreadyExistingData_df
       .write
-      .format("com.databricks.spark.avro")
+      .format("avro")
       .mode("overwrite")
       .saveAsTable(Constants.hiveTableName)
   }

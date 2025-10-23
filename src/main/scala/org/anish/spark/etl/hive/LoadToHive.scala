@@ -31,7 +31,7 @@ object LoadToHive {
     // Write upserted data to the same table (overwritten)
     upsert_df
       .write
-      .format("com.databricks.spark.avro")
+      .format("avro")
       .mode("overwrite")
       .saveAsTable(Constants.hiveTableName)
   }

@@ -93,32 +93,32 @@ object ProcessData {
     eduGovCount_df
       .write
       .mode(SaveMode.Overwrite)
-      .format("com.databricks.spark.avro")
+      .format("avro")
       .saveAsTable("eduGovCount_df")
     moreThan10KTld
       .write
       .mode(SaveMode.Overwrite)
-      .format("com.databricks.spark.avro")
+      .format("avro")
       .saveAsTable("moreThan10KTld")
     providerGrp_df
       .write
       .mode(SaveMode.Overwrite)
-      .format("com.databricks.spark.avro")
+      .format("avro")
       .saveAsTable("providerGrp_df")
     classCip_df
       .write
       .mode(SaveMode.Overwrite)
-      .format("com.databricks.spark.avro")
+      .format("avro")
       .saveAsTable("classCip_df")
     ip_occurBy3octets
       .write
       .mode(SaveMode.Overwrite)
-      .format("com.databricks.spark.avro")
+      .format("avro")
       .saveAsTable("ip_occurBy3octets")
     max_referral
       .write
       .mode(SaveMode.Overwrite)
-      .format("com.databricks.spark.avro")
+      .format("avro")
       .saveAsTable("max_referral")
   }
 

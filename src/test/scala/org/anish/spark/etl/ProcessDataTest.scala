@@ -56,10 +56,10 @@ class ProcessDataTest extends FlatSpec with Matchers with BeforeAndAfter {
     val tempPath = "tmp_unitTestTemp_" + System.currentTimeMillis()
     cleanEmails
       .select("corrected_email")
-      .write.format("com.databricks.spark.avro")
+      .write.format("avro")
       .save(tempPath)
 
-    val actualData = spark.read.format("com.databricks.spark.avro").load(tempPath)
+    val actualData = spark.read.format("avro").load(tempPath)
     val expectedData = spark.read.option("header", "true").csv(SparkTestUtils.getResourcePath("/expectedOutputs/cleanedEmails"))
 
     // Check if the two DF are equal
