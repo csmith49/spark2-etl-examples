@@ -1,7 +1,7 @@
 package org.anish.spark
 
 import org.apache.spark.sql.DataFrame
-import org.scalatest.Matchers
+import org.scalatest.matchers.should.Matchers
 
 /**
   * Created by anish on 24/01/17.

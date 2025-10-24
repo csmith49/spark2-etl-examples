@@ -1,0 +1,130 @@
+{
+  "spark_2_to_3_migration_checklist": {
+    "dataset_dataframe_apis": [
+      {
+        "change": "unionAll is no longer deprecated",
+        "description": "unionAll is now an alias for union",
+        "impact": "Low",
+        "automated": true,
+        "legacy_config": null
+      },
+      {
+        "change": "groupByKey naming change",
+        "description": "Key attribute is now named 'key' instead of 'value' for non-struct types",
+        "impact": "Medium",
+        "automated": false,
+        "legacy_config": "spark.sql.legacy.dataset.nameNonStructGroupingKeyAsValue"
+      },
+      {
+        "change": "Column metadata propagation",
+        "description": "Column metadata is always propagated in Column.name and Column.as",
+        "impact": "Low",
+        "automated": false,
+        "legacy_config": null
+      },
+      {
+        "change": "Stricter upcasting",
+        "description": "String to other type conversions are stricter",
+        "impact": "Medium",
+        "automated": false,
+        "legacy_config": "spark.sql.legacy.doLooseUpcast"
+      }
+    ],
+    "ddl_statements": [
+      {
+        "change": "CREATE TABLE LOCATION behavior",
+        "description": "CREATE TABLE ... LOCATION creates external tables by default",
+        "impact": "Medium",
+        "automated": false,
+        "legacy_config": null
+      }
+    ],
+    "udfs_builtin_functions": [
+      {
+        "change": "Function name case sensitivity",
+        "description": "Built-in function names are case-insensitive",
+        "impact": "Low",
+        "automated": true,
+        "legacy_config": null
+      }
+    ],
+    "query_engine": [
+      {
+        "change": "Proleptic Gregorian calendar",
+        "description": "Spark 3.0 uses proleptic Gregorian calendar for date/timestamp operations",
+        "impact": "High",
+        "automated": false,
+        "legacy_config": "spark.sql.legacy.timeParserPolicy"
+      },
+      {
+        "change": "CSV schema inference",
+        "description": "CSV schema inference behavior changes",
+        "impact": "Medium",
+        "automated": false,
+        "legacy_config": "spark.sql.legacy.csvColumnPruning.enabled"
+      }
+    ],
+    "data_sources": [
+      {
+        "change": "Parquet timestamp handling",
+        "description": "Parquet timestamp rebase mode changes",
+        "impact": "High",
+        "automated": false,
+        "legacy_config": "spark.sql.parquet.datetimeRebaseModeInRead"
+      },
+      {
+        "change": "JSON schema inference",
+        "description": "JSON schema inference is more strict",
+        "impact": "Medium",
+        "automated": false,
+        "legacy_config": null
+      }
+    ],
+    "core_changes": [
+      {
+        "change": "ExecutorPlugin interface",
+        "description": "org.apache.spark.ExecutorPlugin replaced with org.apache.spark.api.plugin.SparkPlugin",
+        "impact": "High",
+        "automated": false,
+        "legacy_config": null
+      },
+      {
+        "change": "TaskContext.isRunningLocally removed",
+        "description": "Deprecated method removed, use SparkContext.isLocal instead",
+        "impact": "Medium",
+        "automated": true,
+        "legacy_config": null
+      },
+      {
+        "change": "AccumulableInfo.apply removed",
+        "description": "Deprecated method removed",
+        "impact": "Low",
+        "automated": true,
+        "legacy_config": null
+      },
+      {
+        "change": "New shuffle protocol",
+        "description": "New protocol for fetching shuffle blocks",
+        "impact": "Medium",
+        "automated": false,
+        "legacy_config": "spark.shuffle.useOldFetchProtocol"
+      }
+    ],
+    "scala_specific": [
+      {
+        "change": "Scala 2.12 requirement",
+        "description": "Spark 3.0 is built with Scala 2.12",
+        "impact": "High",
+        "automated": false,
+        "legacy_config": null
+      },
+      {
+        "change": "saveAsTextFile removed from RDD",
+        "description": "saveAsTextFile method removed from RDD in Scala",
+        "impact": "Medium",
+        "automated": true,
+        "legacy_config": null
+      }
+    ]
+  }
+}

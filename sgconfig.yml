@@ -1,0 +1,6 @@
+ruleDirs:
+  - rules
+
+languageGlobs:
+  scala:
+    - "**/*.scala"

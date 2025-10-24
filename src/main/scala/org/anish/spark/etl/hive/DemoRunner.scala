@@ -1,4 +1,4 @@
-package org.anish.hackerearth.mastglobal.hive
+package org.anish.spark.etl.hive
 
 import org.apache.spark.SparkConf
 import org.apache.spark.sql.SparkSession

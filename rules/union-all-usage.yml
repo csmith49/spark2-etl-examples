@@ -1,0 +1,7 @@
+id: union-all-usage
+language: scala
+message: "unionAll is now an alias for union. Consider using union for clarity."
+severity: info
+rule:
+  pattern: $df.unionAll($other)
+fix: $df.union($other)

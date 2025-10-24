@@ -1,0 +1,7 @@
+id: task-context-is-running-locally
+language: scala
+message: "TaskContext.isRunningLocally has been removed. Use SparkContext.isLocal instead."
+severity: error
+rule:
+  pattern: TaskContext.isRunningLocally
+fix: SparkContext.isLocal
