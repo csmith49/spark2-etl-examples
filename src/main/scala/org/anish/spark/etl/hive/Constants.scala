@@ -1,4 +1,4 @@
-package org.anish.hackerearth.mastglobal.hive
+package org.anish.spark.etl.hive
 
 /**
   * Contains configs requred by the Hive component.

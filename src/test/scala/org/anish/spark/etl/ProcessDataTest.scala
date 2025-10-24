@@ -2,8 +2,8 @@ package org.anish.spark.etl
 
 import java.io.File
 
-import org.anish.hackerearth.mastglobal.ProcessData
-import org.anish.hackerearth.mastglobal.hive.LoadToHive
+import org.anish.spark.etl.ProcessData
+import org.anish.spark.etl.hive.LoadToHive
 import org.anish.spark.SparkTestUtils
 import org.apache.commons.io.FileUtils
 import org.apache.spark.SparkConf
@@ -11,13 +11,15 @@ import org.apache.spark.sql.{DataFrame, SparkSession}
 
 //import org.junit.runner.RunWith
 //import org.scalatest.junit.JUnitRunner
-import org.scalatest.{BeforeAndAfter, FlatSpec, Matchers}
+import org.scalatest.{BeforeAndAfter}
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
 /**
   * Created by anish on 24/01/17.
   */
 //@RunWith(classOf[JUnitRunner])
-class ProcessDataTest extends FlatSpec with Matchers with BeforeAndAfter {
+class ProcessDataTest extends AnyFlatSpec with Matchers with BeforeAndAfter {
   var spark: SparkSession = _
   var source_data: DataFrame = _
   before {
